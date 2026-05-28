@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>総短艇用意！カッターレース</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #eceff1; margin: 0; padding: 20px; }
+        /* キャンバスを夜の海（暗い青）にして白文字や船が見えやすくします */
+        #game-canvas { background: #1a237e; display: block; margin: 20px auto; border: 4px solid #0d1b2a; }
+        #ui { font-size: 20px; font-weight: bold; margin-top: 10px; }
+        #indicator { width: 300px; height: 20px; background: #ccc; margin: 10px auto; position: relative; }
+        #target { width: 40px; height: 20px; background: #00e676; position: absolute; left: 130px; }
+        #bar { width: 5px; height: 20px; background: red; position: absolute; left: 0; }
+        #start-btn { font-size: 24px; padding: 15px 30px; cursor: pointer; background: #0d47a1; color: white; border: none; border-radius: 5px; }
+        #start-btn:hover { background: #1565c0; }
+    </style>
+</head>
+<body>
+    <h1>総短艇用意！カッターレース</h1>
+    <p>【Spaceキー】をタイミングよく押して、橈（オール）を揃えよ！</p>
+    
+    <div id="start-screen">
+        <button id="start-btn">総短艇、用意ッ！ (乗艇開始)</button>
+    </div>
+
+    <canvas id="game-canvas" width="950" height="600" style="display:none;"></canvas>
+    
+    <div id="ui" style="display:none;">
+        タイミングインジケーター
+        <div id="indicator">
+            <div id="target"></div>
+            <div id="bar"></div>
+        </div>
+        <div id="result">号令を待て…</div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
